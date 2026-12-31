@@ -1,0 +1,767 @@
+[]
+
+########## module 410 form None
+Sub P450xxxxxxxxxxxx (ps2 As String, ps3 As String)
+    On Error GoTo L_14a
+    i1% = FreeFile
+    Open "C:\AUTOEXEC.BAT" For Input As i1%
+    i2% = 0
+    While Not i2% And Not EOF(i1%)
+        Line Input #i1%, s1$
+        If InStr(1, UCase$(s1$), "REM") = 0 And InStr(1, s1$, ";") = 0 And InStr(1, UCase$(s1$), "SHARE") > 0 Then
+           i2% = True
+        End If
+    Wend
+    Close #i1%
+    If Not i2% Then
+        MsgBox "Please add <PATH>SHARE.EXE /L:500 to your AUTOEXEC.BAT"
+    End If
+    Exit Sub
+L_14a:
+    Close #i1%, #i3%
+    Exit Sub
+End Sub
+
+Sub P488xxxxxx (po1 As Form)
+    Screen.MousePointer = 11
+    po1.Top = (Screen.Height * .85) / 2 - po1.Height / 2
+    po1.Left = Screen.Width / 2 - po1.Width / 2
+    Screen.MousePointer = 0
+End Sub
+
+Sub P4c0xxxxxxxxxxxx (ps1 As String, pi2 As Integer)
+    For i1% = 2 To pi2%
+        i3% = FreeFile
+        Open Left$(ps1$, Len(ps1$) - 1) + Format$(1) For Binary As i3%
+        i4% = FreeFile
+        s2$ = Left$(ps1$, Len(ps1$) - 1) + Format$(i1%)
+        Open s2$ For Binary As i4%
+        Seek #i3%, LOF(i3%) + 1
+        l1& = LOF(i4%)
+        l2& = l1& Mod 100
+        d1# = (l1& - l2&) / 100
+        s3$ = String$(l2&, 32)
+        Get #i4%, , s3$
+        Put #i3%, , s3$
+        s3$ = String$(d1#, 32)
+        i5% = 100
+        For i6% = 1 To i5%
+            Get #i4%, , s3$
+            Put #i3%, , s3$
+        Next i6%
+        Close i3%, i4%
+        i7% = ?218(s2$, ps1$)
+        Kill s2$
+    Next i1%
+    FileCopy Left$(ps1$, Len(ps1$) - 1) + Format$(1), ps1$
+    Kill Left$(ps1$, Len(ps1$) - 1) + Format$(1)
+End Sub
+
+Function P4f8xxxx (ps1 As String, ps2 As String, ps3 As String, ps4 As String)
+Dim q1 As Variant
+    On Error GoTo L_bae
+    Screen.MousePointer = 11
+    If Right$(ps1$, 1) <> "\" Then
+        ps1$ = ps1$ + "\"
+    End If
+    If Right$(ps2$, 1) <> "\" Then
+        ps2$ = ps2$ + "\"
+    End If
+    StatusDlg.Label1.Caption = "Source file: " + Chr$(10) + Chr$(13) + UCase$(ps1$ + ps3$)
+    StatusDlg.Label1.Refresh
+    StatusDlg.Label2.Caption = "Destination file: " + Chr$(10) + Chr$(13) + UCase$(ps2$ + ps4$)
+    StatusDlg.Label2.Refresh
+L_538:
+    If Not P610xxxxxx(ps1$ + ps3$) Then
+        Screen.MousePointer = 0
+        i1% = MsgBox("Error occurred while attempting to copy file.  Could not locate file: """ + ps1$ + ps3$ + """", 34, "SETUP")
+        Screen.MousePointer = 11
+        If i1% = 3 Then
+            P4f8xxxx = False
+        ElseIf i1% = 4 Then
+            GoTo L_538
+        ElseIf i1% = 5 Then
+            GoTo L_ba2
+        End If
+    Else
+L_658:
+        s5$ = String$(255, 0)
+        s6$ = String$(255, 0)
+        i2% = 255
+        s7$ = P6f0xxxxxxxxxx(ps1$ + ps3$)
+        s8$ = P6f0xxxxxxxxxx(ps2$ + ps4$)
+        If Len(s7$) <> 0 And Len(s8$) <> 0 Then
+            If s7$ <= s8$ And ps1 <> ps2 Then
+                P530xxxxxxxx P6b8xxxxxxx(ps1$ + ps3$)
+                P4f8xxxx = True
+                Exit Function
+            End If
+        End If
+        l1& = ?250&(0, ps3$, ps4$, ps1$, ps2$, s5$, s6$, i2%)
+        s9$ = ps2$
+        If Right$(s9$, 1) <> "\" Then s9$ = s9$ + "\"
+        s9$ = s9$ + ps4$
+        If Not i3% Then P530xxxxxxxx P6b8xxxxxxx(s9$)
+        If l1& = 0 Or (l1& And ml6C&) = ml6C& Then
+            P4f8xxxx = True
+        ElseIf (l1& And ml70&) = ml70& Then
+            l1& = ?250&(mi5E%, ps3$, ps4$, ps1$, ps2$, s5$, s6$, i2%)
+            P4f8xxxx = True
+        ElseIf (l1& And ml78&) = ml78& Then
+            l1& = ?250&(mi5E%, ps3$, ps4$, ps1$, ps2$, s5$, s6$, i2%)
+            P4f8xxxx = True
+        ElseIf (l1& And ml7C&) = ml7C& Then
+            l1& = ?250&(mi5E%, ps3$, ps4$, ps1$, gsA$ + "\", s5$, s6$, i2%)
+            P4f8xxxx = True
+        ElseIf (l1& And ml98) = ml98 Then
+            FileCopy ps1$ + ps3$, ps2$ + ps4$
+            P4f8xxxx = True
+        Else
+            Screen.MousePointer = 0
+            If (l1& And ml80&) = ml80& Then
+                i1% = MsgBox(ps4$ & " is in use. Please close all applications and re-attempt Setup.", 34)
+                If i1% = 3 Then
+                    P4f8xxxx = False
+                ElseIf i1% = 4 Then
+                    i3% = True
+                    GoTo L_658
+                ElseIf i1% = 5 Then
+                    P4f8xxxx = True
+                    GoTo L_ba2
+                End If
+            Else
+                MsgBox ps4$ & " could not be installed."
+                P4f8xxxx = False
+            End If
+            Screen.MousePointer = 11
+        End If
+    If (l1& And ml64&) = ml64& Then i4% = ?3d8(s6$, q1, mi62%)
+       Screen.MousePointer = 0
+       Exit Function
+    End If
+L_ba2:
+       Exit Function
+L_bae:
+    P4f8xxxx = False
+    Screen.MousePointer = 0
+    Exit Function
+End Function
+
+Function P568xxxxxx% (ps1 As String)
+    Screen.MousePointer = 11
+    If Right$(ps1$, 1) <> "\" Then
+        ps1$ = ps1$ + "\"
+    End If
+    On Error Resume Next
+    ChDrive ps1$
+    If Err <> 0 Then GoTo L_d48
+    ChDir "\"
+    v1 = 3
+    v2 = InStr(4, ps1$, "\")
+    Do While v2 <> 0
+        s2$ = Mid$(ps1$, v1 + 1, v2 - v1 - 1)
+        Err = 0
+        MkDir s2$
+        If Err <> 0 And Err <> 75 Then GoTo L_d48
+        Err = 0
+        ChDir s2$
+        If Err <> 0 Then GoTo L_d48
+        v1 = v2
+        v2 = InStr(v1 + 1, ps1$, "\")
+    Loop
+    P568xxxxxx = True
+    Screen.MousePointer = 0
+    Exit Function
+L_d48:
+    MsgBox "Error While Attempting to Create Directories on Destination Drive.", 48, "SETUP"
+    P568xxxxxx = False
+    Screen.MousePointer = 0
+End Function
+
+Sub P5a0xxxxxxxxxxxxxx (po1 As Control, ps1 As String, ps2 As String)
+    Screen.MousePointer = 11
+    On Error Resume Next
+    po1.Label1.LinkTopic = "ProgMan|Progman"
+    po1.Label1.LinkMode = 2
+    For i1% = 1 To 10
+      i2% = DoEvents()
+    Next
+    po1.Label1.LinkTimeout = 100
+    po1.Label1.LinkExecute "[CreateGroup(" + ps1$ + Chr$(44) + ps2$ + ")]"
+    ms1E = ps1
+    po1.Label1.LinkTimeout = 50
+    po1.Label1.LinkMode = 0
+    Screen.MousePointer = 0
+End Sub
+
+Sub P5d8xxxxxxxxxxxxx (po1 As Control, ps2 As String, ps1 As String)
+    Screen.MousePointer = 11
+    On Error Resume Next
+    po1.Label1.LinkTopic = "ProgMan|Progman"
+    po1.Label1.LinkMode = 2
+    For i1% = 1 To 10
+      i2% = DoEvents()
+    Next
+    po1.Label1.LinkTimeout = 100
+    If gi12% Then
+        po1.Label1.LinkExecute "[ReplaceItem(" + ps1$ + ")]"
+    End If
+    po1.Label1.LinkExecute "[AddItem(" + ps2$ + Chr$(44) + ps1$ + Chr$(44) + ",,)]"
+    po1.Label1.LinkExecute "[ShowGroup(" + ms1E + ", 1)]"
+    po1.Label1.LinkTimeout = 50
+    po1.Label1.LinkMode = 0
+    Screen.MousePointer = 0
+End Sub
+
+Function P610xxxxxx% (ps1 As String)
+    v1 = FreeFile
+    On Error Resume Next
+    Open ps1$ For Input As v1
+    If Err = 0 Then
+        P610xxxxxx = True
+    Else
+        P610xxxxxx = False
+    End If
+    Close v1
+End Function
+
+Function P648xxxxxxxxxxxx& (ps1 As String)
+    ChDrive ps1
+    P648xxxxxxxxxxxx = ?1a8
+End Function
+
+Function P680xxxxxxxxxxxxxx& (ps1 As String)
+    ChDrive ps1
+    P680xxxxxxxxxxxxxx = ?1e0
+End Function
+
+Function P6b8xxxxxxx& (ps1 As String)
+    v1 = FreeFile
+    Open ps1$ For Binary Access Read As v1
+    P6b8xxxxxxx = LOF(v1)
+    Close v1
+End Function
+
+Function P6f0xxxxxxxxxx$ (ps1 As String)
+    On Error Resume Next
+    l2& = ?288(ps1, l1&)
+    If l2& = 0 Then
+        P6f0xxxxxxxxxx = ""
+        Exit Function
+    End If
+    s2$ = String(l2&, Chr$(0))
+    i1% = ?2c0(ps1, l1&, l2&, s2$)
+    i3% = ?2f8(s2$, "\FILEVERSION", l3&, i2%)
+    If i3% = 0 Then
+        s3$ = "040904E4"
+        i4% = ?2f8(s2$, "\StringFileInfo\" & s3$ & "\CompanyName", l3&, i2%)
+        If i4% <> 0 Then GoTo L_160c
+        i3% = ?2f8(s2$, "\", l3&, i2%)
+        If i3% = 0 Then
+            P6f0xxxxxxxxxx = ""
+            Exit Function
+        Else
+            s3$ = ""
+            s4$ = String(i2% + 1, Chr(0))
+            l4& = ?330(s4$, l3&, i2% + 1)
+            For v1 = i2% To 1 Step -1
+                s5$ = Hex(Asc(Mid(s4$, v1, 1)))
+                If Len(s5$) = 1 Then
+                    s5$ = "0" + s5$
+                End If
+                s3$ = s3$ + s5$
+                If Len(s3$ & s6$) Mod 8 = 0 Then
+                    s3$ = "&H" & s3$
+                    l5& = Val(s3$)
+                    s3$ = ""
+                End If
+            Next v1
+        End If
+    End If
+    s7$ = String(i2% + 1, Chr(0))
+    s3$ = String(0, Chr(0))
+    l4& = ?330(s7$, l3&, i2% + 1)
+    For v1 = 1 To i2%
+        s5$ = Hex(Asc(Mid(s7$, v1, 1)))
+        If Len(s5$) = 1 Then
+            s5$ = "0" + s5$
+        End If
+        If Len(s3$ & s6$) Mod 4 = 0 Then
+            s6$ = s5$
+        Else
+            s3$ = s3$ + s5$ + s6$
+            s6$ = ""
+            s5$ = ""
+        End If
+    Next v1
+L_160c:
+    i4% = ?2f8(s2$, "\StringFileInfo\" & s3$ & "\FileVersion", l3&, i2%)
+    If i4% = 1 Then
+        s7$ = String(i2%, Chr(0))
+        l4& = ?330(s7$, l3&, i2% + 1)
+        P6f0xxxxxxxxxx = s7$
+    Else
+        P6f0xxxxxxxxxx = ""
+    End If
+End Function
+
+Function P728xxxxxxxxx$ ()
+    s1$ = String$(145, 0)
+    v1 = ?c8(s1$, 145)
+    s1$ = Left$(s1$, v1)
+    If Right$(s1$, 1) <> "\" Then
+        P728xxxxxxxxx$ = s1$ + "\"
+    Else
+        P728xxxxxxxxx$ = s1$
+    End If
+End Function
+
+Function P760xxxxxxxxxxxx$ ()
+    s1$ = String$(145, 0)
+    v1 = ?100(s1$, 145)
+    s1$ = Left$(s1$, v1)
+    If Right$(s1$, 1) <> "\" Then
+        P760xxxxxxxxxxxx$ = s1$ + "\"
+    Else
+        P760xxxxxxxxxxxx$ = s1$
+    End If
+End Function
+
+Function P798xxxxxxx% (ps1 As String, ps2 As String)
+    ps1$ = RTrim$(LTrim$(ps1$))
+    If Right$(ps2$, 1) <> ":" Or Len(ps2$) <> 2 Then
+        MsgBox "Bad default drive parameter specified in IsValidPath Function.  You passed,  """ + ps2$ + """.  Must be one drive letter and "":"".  For example, ""C:"", ""D:""...", 64, "Setup Kit Error"
+        GoTo L_1d48
+    End If
+    If Left$(ps1$, 1) = "\" Then
+        ps1$ = ps2 + ps1$
+    End If
+    On Error Resume Next
+    s3$ = Dir$(ps1$)
+    If Err <> 0 Then
+        GoTo L_1d48
+    End If
+    If (InStr(ps1$, "*") <> 0) GoTo L_1d48
+    If (InStr(ps1$, "?") <> 0) GoTo L_1d48
+    If (InStr(ps1$, " ") <> 0) GoTo L_1d48
+    If Mid$(ps1$, 2, 1) <> Chr$(58) Then GoTo L_1d48
+    If Len(ps1$) > 2 Then
+      If Right$(Left$(ps1$, 3), 1) <> "\" Then
+        ps1$ = Left$(ps1$, 2) + "\" + Right$(ps1$, Len(ps1$) - 2)
+      End If
+    End If
+    s4$ = Left$(ps1$, 1)
+    ChDrive (s4$)
+    If Err <> 0 Then GoTo L_1d48
+    If Right$(ps1$, 1) <> "\" Then
+        ps1$ = ps1$ + "\"
+    End If
+    If Len(ps1$) = 3 Then
+        If Right$(ps1$, 2) = ":\" Then
+            GoTo L_1d32
+        End If
+    End If
+    If InStr(ps1$, "\\") <> 0 Then GoTo L_1d48
+    s5$ = "!#$%&'()-0123456789@ABCDEFGHIJKLMNOPQRSTUVWXYZ^_`{}~.üäöÄÖÜß"
+    v1 = 3
+    v2 = InStr(4, ps1$, "\")
+    Do
+        s6$ = Mid$(ps1$, v1 + 1, v2 - v1 - 1)
+        For v3 = 1 To Len(s6$)
+            If InStr(s5$, UCase$(Mid$(s6$, v3, 1))) = 0 Then GoTo L_1d48
+        Next v3
+        v4 = InStr(s6$, ".")
+        v5 = Len(s6$)
+        If v4 = 0 Then
+            If v5 > 8 Then GoTo L_1d48
+        Else
+            If v4 > 9 Then GoTo L_1d48
+            If v5 > v4 + 3 Then GoTo L_1d48
+            If InStr(v4 + 1, s6$, ".") <> 0 Then GoTo L_1d48
+        End If
+        v1 = v2
+        v2 = InStr(v1 + 1, ps1$, "\")
+    Loop Until v2 = 0
+L_1d32:
+    P798xxxxxxx = True
+    Exit Function
+L_1d48:
+    P798xxxxxxx = False
+End Function
+
+Function P7d0xxxxxxxxxxxxx% (pi1 As Integer, ps1 As String)
+    v1 = False
+    On Error Resume Next
+    s2$ = Dir$(ps1$)
+    If Err <> 0 Or Len(s2$) = 0 Then
+        While Not v1
+            Err = 0
+            Beep
+            v2 = MsgBox("Please insert disk # " + Format$(pi1%), 49, "SETUP")
+            If v2 = 2 Then
+                P7d0xxxxxxxxxxxxx = False
+                GoTo L_1e76
+            Else
+                s2$ = Dir$(ps1$)
+                If Err = 0 And Len(s2$) <> 0 Then
+                    P7d0xxxxxxxxxxxxx = True
+                    v1 = True
+                End If
+            End If
+        Wend
+    Else
+        P7d0xxxxxxxxxxxxx = True
+    End If
+L_1e76:
+End Function
+
+Sub P808xxxxxxxxxx ()
+    On Error GoTo L_1ec0
+    AppActivate "Program Manager"
+    SendKeys "%{ }{Enter}", True
+L_1ec0:
+    Exit Sub
+End Sub
+
+Function P840xxxxxxxxxxx% (ps1 As String, ps2 As String)
+    v1 = ?218(ps1, ps2)
+    P840xxxxxxxxxxx = -1
+End Function
+
+Sub P530xxxxxxxx (pl2 As Long)
+Dim l1 As Long
+    l1 = Val(StatusDlg.total.Tag)
+    If l1 = False Then
+        l1 = 10000000
+    End If
+    mv18A = mv18A + CSng((pl2 / l1) * 100)
+    If mv18A > 100 Then
+        mv18A = 100
+    End If
+    StatusDlg.Picture2.Cls
+    StatusDlg.Picture2.Line (0, 0)-((mv18A * (StatusDlg.Picture2.ScaleWidth / 100)), StatusDlg.Picture2.ScaleHeight), QBColor(4), BF
+    s1$ = Format$(CLng(mv18A)) + "%"
+    StatusDlg.Picture2.CurrentX = (StatusDlg.Picture2.ScaleWidth - StatusDlg.Picture2.TextWidth(s1$)) \ 2
+    StatusDlg.Picture2.CurrentY = (StatusDlg.Picture2.ScaleHeight - StatusDlg.Picture2.TextHeight(s1$)) \ 2
+    StatusDlg.Picture2.Print s1$
+    v1 = ?138(StatusDlg.Picture1.hDC, 0, 0, StatusDlg.Picture2.ScaleWidth, StatusDlg.Picture2.ScaleHeight, StatusDlg.Picture2.hDC, 0, 0, mq19E)
+End Sub
+
+
+########## module 878 form None
+Sub P8f0xxx (ps1 As String)
+Dim s2 As String
+   StatusDlg.Show
+   StatusDlg.Label1 = "Installing BMP files"
+   s2 = ps1$
+   If Right$(s2, 1) <> "\" Then s2 = s2 + "\"
+   s3$ = s2 + "SORT.BAT"
+   i1% = Shell(s3$, 3)
+   While ?8b8(i1%) > 0
+      i2% = DoEvents()
+   Wend
+   DoEvents
+   MsgBox v1 + "Ready to continue", 48, s4$
+   StatusDlg.Hide
+End Sub
+
+Sub P928xx (pi1 As Integer)
+    v1 = pi1 \ 6
+    If v1 > 100 Then
+        v1 = 100
+    End If
+    StatusDlg.Picture2.Cls
+    StatusDlg.Picture2.Line (0, 0)-((v1 * (StatusDlg.Picture2.ScaleWidth / 100)), StatusDlg.Picture2.ScaleHeight), QBColor(4), BF
+    s1$ = Format$(CLng(v1)) + "%"
+    StatusDlg.Picture2.CurrentX = (StatusDlg.Picture2.ScaleWidth - StatusDlg.Picture2.TextWidth(s1$)) \ 2
+    StatusDlg.Picture2.CurrentY = (StatusDlg.Picture2.ScaleHeight - StatusDlg.Picture2.TextHeight(s1$)) \ 2
+    StatusDlg.Picture2.Print s1$
+    v2 = ?138(StatusDlg.Picture1.hDC, 0, 0, StatusDlg.Picture2.ScaleWidth, StatusDlg.Picture2.ScaleHeight, StatusDlg.Picture2.hDC, 0, 0, mq26)
+End Sub
+
+
+########## module 960 form 4
+Sub P9a0xxxxxxxxxx ()
+    Setup1.Cls
+    Setup1.CurrentY = 5
+    Setup1.CurrentX = 5
+    Setup1.ForeColor = QBColor(12)
+    DoEvents
+    Print ms1A + " Setup"
+    Setup1.Circle (300, 240), 100, QBColor(14)
+    For f1! = .1 To 4 Step .1
+       Setup1.Circle (300, 240), 100, QBColor(13), , , f1!
+    Next f1!
+End Sub
+
+Sub Form_Load ()
+Dim l3 As Long
+Dim l4 As Long
+Dim l5 As Long
+    s1$ = ms1A + " Setup"
+    Pa10xxxxxxxx s1$
+    gsE$ = UCase$(P728xxxxxxxxx$)
+    s2$ = UCase$(Left$(gsE$, 1))
+    gsA$ = UCase$(P760xxxxxxxxxxxx$)
+    l1& = ?170
+    l2& = l1& And &HFFFF&
+    If Val(Format$(l2& Mod 256) + "." + Format$(l2& \ 256)) >= 3.1 Then
+        gi12% = True
+    End If
+    If mi28% And Not gi12% Then
+        MsgBox "This application requires Windows 3.1 or later"
+        GoTo L_27f6
+    End If
+    P9a0xxxxxxxxxx
+    s3$ = Command$
+    If s3$ = "" Then
+        s4$ = s1$
+        s5$ = "Please enter the drive or path containing the " + ms1A + " source files."
+        s6$ = "Install From:"
+        s7$ = Left$(App.Path, 2)
+        s8$ = App.Path
+        Pa48xxxxxxxxxx s4$, s5$, s6$, s7$, s8$, s3$, s9$
+        If s9$ = "exit" Then GoTo L_27f6
+    Else
+        If Right$(s3$, 1) <> "\" Then
+            s3$ = s3$ + "\"
+        End If
+    End If
+    s4$ = s1$
+    s5$ = "If you want to install the " & ms1A & " in a different directory and/or drive, type the name of the directory."
+    s6$ = "Install To:"
+    s7$ = "C:"
+    s8$ = ms1E
+    Pa48xxxxxxxxxx s4$, s5$, s6$, s7$, s8$, s10$, s9$
+    If s9$ = "exit" Then GoTo L_27f6
+    If InStr(gsA$, gsE$) = 0 Then
+        gsA$ = gsE$
+    End If
+    s11$ = UCase$(Left$(s10$, 1))
+    s12$ = UCase$(Left$(s3$, 1))
+    l3 = P648xxxxxxxxxxxx(s2$)
+    l4 = P648xxxxxxxxxxxx(s11$)
+    l5 = ml2A + ml2E
+    If s2$ = s11$ Then
+        If l4 < l5 Then
+            MsgBox "There is not enough disk space on drive " + s11$ + ":   An estimated" + Str$(l5 - l4) + " additional bytes are needed.", 16, s1$
+            GoTo L_27f6
+        End If
+    Else
+        If l3 < ml2A Then
+            MsgBox "There is not enough disk space on drive " + s2$ + ":  An estimated" + Str$(ml2A - l3) + " additional bytes are needed.", 16, s1$
+            GoTo L_27f6
+        End If
+        If l4 < ml2E Then
+            MsgBox "There is not enough disk space on drive " + s11$ + ":  An estimated" + Str$(ml2E - l4) + " additional bytes are needed.", 16, s1$
+            GoTo L_27f6
+        End If
+    End If
+    If Not P568xxxxxx(s10$) Then GoTo L_27f6
+    Pa80xxxxxxxxxxxx s1$, l5
+v1 = 144
+If v1 = 144 Then
+   If Not P7d0xxxxxxxxxxxxx(1, s3$ + "WINPLAN.EX_") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "GAUGE.VB_", "GAUGE.VBX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "SPIN.VB_", "SPIN.VBX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "THREED.VB_", "THREED.VBX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "MMSYSTEM.DL_", "MMSYSTEM.DLL") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "CSSPIN.VB_", "CSSPIN.VBX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "CSTEXT.VB_", "CSTEXT.VBX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "MCI.VB_", "MCI.VBX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "WINPLAN.EX_", "WINPLAN.EXE") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "VSHIP.EX_", "VSHIP.EXE") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "TIPS1.VB_", "TIPS1.VBX") Then GoTo L_27f6
+      s13$ = gsA$
+      If Right$(s13$, 1) <> "\" Then s13$ = s13$ + "\"
+      s13$ = s13$ + "DDEML.DLL"
+      If Len(Dir$(s13$)) = 0 Then
+         If Not P4f8xxxx(s3$, gsA$, "DDEML.DL_", "DDEML.DLL") Then GoTo L_27f6
+      End If
+   If Not P4f8xxxx(s3$, s10$, "BEAMSPEC.DA_", "BEAMSPEC.DAT") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "ENGSPEC.DA_", "ENGSPEC.DAT") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "PLANET.NM_", "PLANET.NM") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "RACE.NM_", "RACE.NM") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "SHIPS.EX_", "SHIPS.EXE") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "SNOOKER.DA_", "SNOOKER.DAT") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "STORM.NM_", "STORM.NM") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "TORPSPEC.DA_", "TORPSPEC.DAT") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "TRUEHULL.DA_", "TRUEHULL.DAT") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "VPLHELP.HL_", "VPLHELP.HLP") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "VPLOGO.IC_", "VPLOGO.ICO") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "XYPLAN.DA_", "XYPLAN.DAT") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "HULLSPEC.DA_", "HULLSPEC.DAT") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "VPH35.DL_", "VPH35.DLL") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "VSVBX.VB_", "VSVBX.VBX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "SORT.BA_", "SORT.BAT") Then GoTo L_27f6
+   If Not P7d0xxxxxxxxxxxxx(2, s3$ + "VPBMP2.XX_") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "VPBMP2.XX_", "VPBMP2.XXX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "VPBMP3.XX_", "VPBMP3.XXX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "VPBMP4.XX_", "VPBMP4.XXX") Then GoTo L_27f6
+   If Not P7d0xxxxxxxxxxxxx(3, s3$ + "VPBMP5.XX_") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "VPBMP5.XX_", "VPBMP5.XXX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "VPBMP1.XX_", "VPBMP1.XXX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "VPBMP6.XX_", "VPBMP6.XXX") Then GoTo L_27f6
+Else
+   If Not P7d0xxxxxxxxxxxxx(1, s3$ + "WINPLAN.EX_") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "GAUGE.VB_", "GAUGE.VBX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "SPIN.VB_", "SPIN.VBX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "THREED.VB_", "THREED.VBX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "MMSYSTEM.DL_", "MMSYSTEM.DLL") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "CSSPIN.VB_", "CSSPIN.VBX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "CSTEXT.VB_", "CSTEXT.VBX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "MCI.VB_", "MCI.VBX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "WINPLAN.EX_", "WINPLAN.EXE") Then GoTo L_27f6
+      s13$ = gsA$
+      If Right$(s13$, 1) <> "\" Then s13$ = s13$ + "\"
+      s13$ = s13$ + "DDEML.DLL"
+      If Len(Dir$(s13$)) = 0 Then
+         If Not P4f8xxxx(s3$, gsA$, "DDEML.DL_", "DDEML.DLL") Then GoTo L_27f6
+      End If
+   If Not P4f8xxxx(s3$, s10$, "BEAMSPEC.DA_", "BEAMSPEC.DAT") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "ENGSPEC.DA_", "ENGSPEC.DAT") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "PLANET.NM_", "PLANET.NM") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "RACE.NM_", "RACE.NM") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "SHIPS.EX_", "SHIPS.EXE") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "SNOOKER.DA_", "SNOOKER.DAT") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "STORM.NM_", "STORM.NM") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "TORPSPEC.DA_", "TORPSPEC.DAT") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "TRUEHULL.DA_", "TRUEHULL.DAT") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "VPLHELP.HL_", "VPLHELP.HLP") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "VPLOGO.IC_", "VPLOGO.ICO") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "XYPLAN.DA_", "XYPLAN.DAT") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "HULLSPEC.DA_", "HULLSPEC.DAT") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "VPBMP4.XX_", "VPBMP4.XXX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "VPBMP6.XX_", "VPBMP6.XXX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "VPH35.DL_", "VPH35.DLL") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "SCRAM21.OL_", "SCRAM21.OLE") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "REG.KE_", "REG.KEY") Then GoTo L_27f6
+   If Not P7d0xxxxxxxxxxxxx(2, s3$ + "VPBMP1.XX_") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "VPBMP1.XX_", "VPBMP1.XXX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "VPBMP2.XX_", "VPBMP2.XXX") Then GoTo L_27f6
+   If Not P7d0xxxxxxxxxxxxx(3, s3$ + "VPBMP3.XX_") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "VPBMP3.XX_", "VPBMP3.XXX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, s10$, "VPBMP5.XX_", "VPBMP5.XXX") Then GoTo L_27f6
+   If Not P4f8xxxx(s3$, gsA$, "VSVBX.VB_", "VSVBX.VBX") Then GoTo L_27f6
+End If
+    Unload StatusDlg
+    Pab8xxxxxxxxxxxxxxxxxxx s1$, "Creating Program Manager Icon..."
+P5a0xxxxxxxxxxxxxx Setup1, "WINPLAN", "PLAN1.GRP"
+P5d8xxxxxxxxxxxxx Setup1, s10$ + "WINPLAN.EXE", "WINPLAN"
+P5d8xxxxxxxxxxxxx Setup1, s10$ + "SHIPS.EXE", " SHIPS.EXE"
+P5d8xxxxxxxxxxxxx Setup1, s10$ + "VPLHELP.HLP", " VPLHELP.HLP"
+    messageDlg.Hide
+    If mi22% Or mi28% And Not P610xxxxxx(gsA$ + "\" + "OLE2.DLL") Then
+        s14$ = Space$(255)
+        i1% = ?3a0("BOOT", "NETWORK.DRV", "", s14$, Len(s14$), "SYSTEM.INI")
+        If i1% Then s14$ = Left(s14$, i1%)
+        If InStr(1, UCase$(s14$), "WFWNET.DRV") = 0 Then
+            P450xxxxxxxxxxxx gsA$, "SHARE.EXE"
+        End If
+    End If
+    If mi28% And Not P610xxxxxx(gsA$ + "\" + "OLE2.DLL") Then
+        i1% = Shell("regedit /s ole2.reg")
+    End If
+    If mi24% Then
+P5d8xxxxxxxxxxxxx Setup1, s10$ + "WINPLAN.EXE", "WINPLAN"
+P5d8xxxxxxxxxxxxx Setup1, s10$ + "SHIPS.EXE", " SHIPS.EXE"
+P5d8xxxxxxxxxxxxx Setup1, s10$ + "VPLHELP.HLP", " VPLHELP.HLP"
+        MsgBox "Before you can run a Visual Basic ODBC application using the SQL Server driver, you must first update the ODBC catalog of stored procedures.  These procedures are provided in the INSTCAT.SQL file.  Typically, the system administrator for SQL Server should install these procedures, using the SQL Server ISQL utility."
+    End If
+    If mi26% Then
+        s15$ = String$(255, 32)
+        i1% = ?3a0%("BTRIEVE", "OPTIONS", "1", s15$, Len(s15$), "WIN.INI")
+        If i1% <= 1 Then
+            i1% = ?368%("BTRIEVE", "OPTIONS", "/m:64 /p:4096 /b:16 /f:20 /l:40 /n:12 /t:" + s10$ + "BTRIEVE.TRN", "WIN.INI")
+        End If
+    End If
+    P8f0xxx s10$
+    MsgBox ms1A + " Installation is Complete!", 48, s1$
+L_27be:
+    Setup1.Hide
+    P808xxxxxxxxxx
+    End
+    Exit Sub
+L_27f6:
+    MsgBox ms1A + " is not properly installed.  Please re-run setup at a later time to install the " & ms1A & " properly.", 48, s1$
+    ChDrive s2$
+    ChDir Left$(gsE$, Len(gsE$) - 1)
+    End
+    Exit Sub
+End Sub
+
+Sub Form_Paint ()
+End Sub
+
+Sub Pa10xxxxxxxx (ps1 As String)
+    Screen.MousePointer = 11
+    Setup1.Caption = ps1$
+    Setup1.Move 0, 0, Screen.Width, Screen.Height * .85
+    Setup1.Show
+    Setup1.Refresh
+    Setup1.ScaleMode = 2
+    Setup1.FontSize = 24
+    Setup1.FontBold = True
+    Setup1.FontItalic = True
+    DoEvents
+End Sub
+
+Sub Pa48xxxxxxxxxx (ps1 As String, ps2 As String, ps3 As String, ps4 As String, ps5 As String, ps6 As String, ps7 As String)
+        Screen.MousePointer = 11
+        Load PathDlg
+        PathDlg.Caption = ps1$
+        PathDlg.Label1.Caption = ps2$
+        PathDlg.Label2.Caption = ps3$
+        PathDlg.inDrive.Tag = ps4$
+        PathDlg.Text1.Text = ps5$
+        PathDlg.Text1.SelStart = 0
+        PathDlg.Text1.SelLength = Len(ps5$)
+        P488xxxxxx PathDlg
+        Screen.MousePointer = 0
+        PathDlg.Show 1
+        ps6$ = PathDlg.outPath.Tag
+        ps7$ = PathDlg.outButton.Tag
+        Unload PathDlg
+End Sub
+
+Sub Pab8xxxxxxxxxxxxxxxxxxx (ps1 As String, ps2 As String)
+    Load messageDlg
+    P488xxxxxx messageDlg
+    messageDlg.Caption = ps1$
+    messageDlg.Label.Caption = ps2$
+    messageDlg.Show
+    messageDlg.Refresh
+End Sub
+
+Sub Pa80xxxxxxxxxxxx (ps1 As String, pl1 As Long)
+    Load StatusDlg
+    StatusDlg.Caption = ps1$
+    StatusDlg.total.Tag = Str$(pl1)
+    P488xxxxxx StatusDlg
+    StatusDlg.Show
+End Sub
+
+
+########## module b28 form 6
+Sub Command1_Click ()
+    ms1A$ = Text1.Text
+    inDrive.Tag = Left$(ms1A$, 2)
+    If P798xxxxxxx(ms1A$, (inDrive.Tag)) Then
+        outPath.Tag = ms1A$
+        outButton.Tag = "continue"
+        PathDlg.Hide
+    Else
+        MsgBox "Not a valid path.", 48, PathDlg.Caption
+        Text1.SetFocus
+        Text1.SelStart = 0
+        Text1.SelLength = Len(Text1.Text)
+    End If
+End Sub
+
+Sub Command2_Click ()
+    outButton.Tag = "exit"
+    PathDlg.Hide
+End Sub
+
+["untyped q1 ('L', 1272, 166)"]
+conflicts []

@@ -1,0 +1,9 @@
+N41df=ObjTyp N41e9=Nm N41ef=RName N41f8=HName N4201=X N4206=Y N420b=Warp N4213=Heading N421e=ShipID N4228=PlanID N4232=Mark N423a=Status
+N4251=ID N4257=Race N425f=XPosn N4268=YPosn N4271=Hull
+N4285=FCode N428e=XDis N4296=YDis N429e=Eng N42a5=BeamTy N42af=BeamNo N42b9=Bays N42c1=Torp N42c9=Tube N42d1=TorpNo N42db=Mission N42e6=Enemy N42ef=Tow N42f6=Damage N4300=Crew N4308=Col
+N430f=Neut N4317=Trit N431f=Dura N4327=Moly N432f=Supp N4337=UNe N433e=UTr N4345=UDu N434c=UMo N4353=UClan N435c=USu N4363=UnloadID N436f=XferNe N4379=XferTr N4383=XferDu N438d=XferMo N4397=XferCo N43a1=XferSu N43ab=TransShipID N43ba=Intercp N43c5=Cash
+N43d9=Pic N43e0=Dam N43e7=Engines N43f2=Mass N43fa=Tech N4402=Cost N4415=Fl N4427=TorpCost N4433=Kill N443b=Destr
+N445c=Def N4463=Clan N446b=Money N4474=GNeu N447c=GTri N4484=GDur N448c=GMol N4494=DNeut N449d=DTrit N44a6=DDura N44af=DMoly N44b8=CTax N44c0=NTax N44c8=HappinessC N44d6=HappinessN N44e4=Gov N44eb=Native N44f5=NatRace N4500=BuildBase
+N4519=Defense N4524=ETech N452d=HTech N4536=BTech N453f=TTech N4548=Engine N4552=HullNo N455c=BeamSt N4566=TubeSt N4570=TorpStored N457e=Fightr N4588=RecycleShpID N4598=RecycleOperation N45ac=BuildHull N45b9=BuildEngn N45c6=BuildBeam N45d3=BuildBeamN N45e1=BuildTube N45ee=BuildTubeN N45fc=BuildFight
+N46ef=E N46f4=H N46f9=B N46fe=T N4703=Mc N4838=UPRace N4842=TRNPath N484d=RSTPath N4858=Password N4864=UsePassed
+Ta5a=POINTAPI T17e=ObjType T1ec=ShipPosit T236=ShipData T3a2=HullSpec T42c=EngSpec T47e=TorpSpec T4d8=BeamSpec T52a=PlanData T624=BaseData T73c=DefenseStats T764=AutoTaskType T82e=RaceData T880=StorePool T908=VCRType Ta0c=PathData
