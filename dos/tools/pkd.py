@@ -1,3 +1,4 @@
+import os
 import pklite115 as p,struct,glob
 def stream(data,off,dec=True):
     b=p.Bits(data,off); o=0; L=[(0,b.p,'')]; out=bytearray()
@@ -18,7 +19,7 @@ def stream(data,off,dec=True):
         L.append((o,b.p,''))
     return bytes(out),L,b.p
 if __name__=='__main__':
-    F=[('../ref/vp320/d3/ref.exe',0x320,1),('../ref/vp320/d1/host.exe',0x320,1),('../ref/h32247/HOST.EXE',0x320,1),('../ref/vp320/d1/hconfig.exe',0x310,0)]+[(f,0x320,1) for f in glob.glob('/home/retroreverse/agent/dedos/reconstructions/dosdoors/the-pit/ref/*/*.EXE') if open(f,'rb').read()[0x1c:0x1e]==b'\x0f\x31']
+    F=[('../ref/vp320/d3/ref.exe',0x320,1),('../ref/vp320/d1/host.exe',0x320,1),('../ref/h32247/HOST.EXE',0x320,1),('../ref/vp320/d1/hconfig.exe',0x310,0)]+[(f,0x320,1) for f in glob.glob(os.path.join(os.environ.get('RETRO_WORKSPACE', '.'), 'reconstructions/dosdoors/the-pit/ref/*/*.EXE')) if open(f,'rb').read()[0x1c:0x1e]==b'\x0f\x31']
     for f,off,dec in F:
         data=open(f,'rb').read(); im,L,e=stream(data,off,dec); N=len(im); tot=struct.unpack_from('<H',data,0x61 if dec else 0x81)[0]
         m=max(((e-i)-(N-q),q,i) for q,i,_ in L)

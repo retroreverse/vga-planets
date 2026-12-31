@@ -2,7 +2,7 @@
 """refs.py OUTDIR : extract pristine reference copies from the read-only release archives."""
 import sys,os,zipfile,hashlib; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from szdd import expand
-A='/home/retroreverse/agent/dedos/research/door-trials/classic-doors/vga-planets/'
+A=os.path.join(os.environ.get('RETRO_WORKSPACE', '.'), 'research/door-trials/classic-doors/vga-planets/')
 def main(out):
     os.makedirs(out,exist_ok=True); r={}
     r['WINPLAN.EXE']=zipfile.ZipFile(A+'WP352007.zip').read('WINPLAN.EXE')

@@ -9,6 +9,7 @@ Compiler: Microsoft BASIC PDS 7.1 (BC 7.10, LINK 5.10) under emu2.  Four program
 HCONFIG, REF) were compressed with PKLITE 1.15 after linking; tools/pklite115.py does the same.
 Nothing is patched after LINK.  The archives are only read.
 """
+import os
 import hashlib
 import io
 import shutil
@@ -25,7 +26,7 @@ import pds  # noqa: E402
 import pklite115  # noqa: E402
 
 SRC, OBJ, OUT, REF = ROOT / "src", ROOT / "obj", ROOT / "out", ROOT / "ref"
-ZIPS = Path.home().joinpath("agent/dedos/research/door-trials/classic-doors/vga-planets")
+ZIPS = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research/door-trials/classic-doors/vga-planets'
 ARCHIVES = {
     "host32247.zip": "a6c16de64fa817b97231cb32eb249465e3994783c437eba621ba46b630ae606e",
     "vp320.zip": "8104dd2d1651649e0b1a379763a42931567b22d937e118ef4c287509c700b0b6",
